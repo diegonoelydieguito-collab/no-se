@@ -1,0 +1,42 @@
+
+name: Build Crazy Delivery SWF
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Download Apache Flex
+        run: |
+          wget https://archive.apache.org/dist/flex/4.16.1/binaries/apache-flex-sdk-4.16.1-bin.tar.gz
+          tar -xzf apache-flex-sdk-4.16.1-bin.tar.gz
+
+      - name: Compile game
+        run: |
+          chmod +x apache-flex-sdk-4.16.1-bin/bin/mxmlc
+          apache-flex-sdk-4.16.1-bin/bin/mxmlc \
+            -source-path=crazy_delivery_flash/src \
+            -output=CrazyDelivery.swf \
+            -default-size=800 450 \
+            -default-frame-rate=60 \
+            crazy_delivery_flash/src/Main.as
+
+      - name: Upload SWF
+        uses: actions/upload-artifact@v4
+        with:
+          name: CrazyDelivery-SWF
+          path: CrazyDelivery.swf
