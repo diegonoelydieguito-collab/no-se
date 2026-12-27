@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project version="2">
+  <name>CrazyDelivery</name>
+  <source-path>src</source-path>
+  <output>CrazyDelivery.swf</output>
+  <main-class>Main</main-class>
+</project>
