@@ -20,10 +20,27 @@ jobs:
           distribution: temurin
           java-version: '8'
 
-      - name: Download Apache Flex
+      - name: Install dependencies
         run: |
-          wget https://archive.apache.org/dist/flex/4.16.1/binaries/apache-flex-sdk-4.16.1-bin.tar.gz
+          sudo apt-get update
+          sudo apt-get install -y wget
+
+      - name: Download Apache Flex SDK
+        run: |
+          wget -q https://archive.apache.org/dist/flex/4.16.1/binaries/apache-flex-sdk-4.16.1-bin.tar.gz
           tar -xzf apache-flex-sdk-4.16.1-bin.tar.gz
+
+      - name: Install PlayerGlobal 32
+        run: |
+          mkdir -p apache-flex-sdk-4.16.1-bin/frameworks/libs/player/32.0
+          wget -q https://fpdownload.macromedia.com/get/flashplayer/updaters/32/playerglobal32_0.swc -O playerglobal.swc
+          test -s playerglobal.swc
+          cp playerglobal.swc apache-flex-sdk-4.16.1-bin/frameworks/libs/player/32.0/playerglobal.swc
+
+      - name: Check game source
+        run: |
+          test -f crazy_delivery_flash/src/Main.as
+          echo "Game source found!"
 
       - name: Compile game
         run: |
@@ -33,6 +50,7 @@ jobs:
             -output=CrazyDelivery.swf \
             -default-size 800 450 \
             -default-frame-rate=60 \
+            -target-player=32.0 \
             crazy_delivery_flash/src/Main.as
 
       - name: Upload SWF
@@ -40,3 +58,5 @@ jobs:
         with:
           name: CrazyDelivery-SWF
           path: CrazyDelivery.swf
+          if-no-files-found: error
+
