@@ -31,7 +31,7 @@ jobs:
           apache-flex-sdk-4.16.1-bin/bin/mxmlc \
             -source-path=crazy_delivery_flash/src \
             -output=CrazyDelivery.swf \
-            -default-size=800 450 \
+            -default-size 800 450 \
             -default-frame-rate=60 \
             crazy_delivery_flash/src/Main.as
 
